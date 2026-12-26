@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ответы на экзаменационные билеты</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root { color: #1c262a; background: #fbfaf7; font: 100%/1.65 system-ui, sans-serif; }
+    body { max-width: 72rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+    h1, h2, h3 { line-height: 1.24; overflow-wrap: anywhere; }
+    h1 { font-size: clamp(1.85rem, 5vw, 3rem); margin: 0 0 1.25rem; }
+    .layout { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 3fr); gap: 2rem; }
+    main { min-width: 0; }
+    nav { align-self: start; position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow: auto; }
+    nav h2 { margin-top: 0; }
+    nav ul { padding-left: 1.25rem; }
+    nav li { margin: .4rem 0; }
+    a { color: #155e58; overflow-wrap: anywhere; }
+    :focus-visible { outline: 2px solid #155e58; outline-offset: 3px; }
+    input { display: block; font: inherit; width: 100%; padding: .35rem .55rem; margin-top: .25rem; }
+    article { max-width: 76ch; padding: 0 0 1.25rem; border-bottom: 1px solid #d0d9d5; }
+    article + article { margin-top: 1.75rem; }
+    article h2 { margin-top: 0; }
+    pre, .wide { max-width: 100%; overflow: auto; }
+    pre { padding: .8rem; background: #edf1ee; }
+    img { max-width: 100%; height: auto; }
+    table { border-collapse: collapse; }
+    th, td { border: 1px solid #b5c3be; text-align: left; padding: .35rem .6rem; }
+    .source { color: #4a5a54; font-size: .9rem; }
+    [hidden] { display: none; }
+    @media (max-width: 44rem) {
+      .layout { display: block; }
+      nav { position: static; max-height: none; margin-bottom: 2rem; }
+    }
+    @media print {
+      :root { background: white; color: black; }
+      body { max-width: none; padding: 0; }
+      .layout { display: block; }
+      nav, #no-results { display: none; }
+      article[hidden] { display: block; }
+      article { max-width: none; }
+      h2, h3 { break-after: avoid; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+      .wide { overflow: visible; }
+      table { width: 100%; max-width: 100%; }
+      th, td { overflow-wrap: anywhere; }
+      img { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header><h1>Ответы на экзаменационные билеты</h1></header>
+  <div class="layout">
+    <nav aria-labelledby="contents">
+      <h2 id="contents">Билеты</h2>
+      <label id="search-box" hidden>Поиск по билетам <input id="query" type="search"></label>
+      <!-- Добавьте ссылку на каждый билет в порядке исходного списка. -->
+      <ul><li><a href="#ticket-1">Билет 1. Заголовок из списка</a></li></ul>
+    </nav>
+    <main>
+      <p id="no-results" role="status" hidden>Билеты не найдены.</p>
+      <!-- Замените пример одним article на каждый билет. -->
+      <article id="ticket-1">
+        <h2>Билет 1. Заголовок из списка</h2>
+        <h3>Формулировка подпункта</h3>
+        <p>Короткий ответ с определением и условиями применения.</p>
+        <p>Пояснение, вывод или разбор примера.</p>
+        <p class="source">Лекция и страница, слайд или раздел.</p>
+      </article>
+    </main>
+  </div>
+  <script>
+    const query = document.querySelector("#query");
+    const tickets = [...document.querySelectorAll("main article[id]")];
+    const links = new Map([...document.querySelectorAll("nav a[href^='#']")].map(link =>
+      [link.getAttribute("href").slice(1), link.closest("li")]));
+    const noResults = document.querySelector("#no-results");
+    const normalize = value => value.toLowerCase().replaceAll("ё", "е")
+      .replace(/\s+/g, " ").trim();
+    const entries = tickets.map(ticket => [ticket, normalize(ticket.textContent)]);
+    function applyFilter() {
+      const terms = normalize(query.value).split(" ").filter(Boolean);
+      let visible = 0;
+      for (const [ticket, text] of entries) {
+        ticket.hidden = !terms.every(term => text.includes(term));
+        const link = links.get(ticket.id);
+        if (link) link.hidden = ticket.hidden;
+        if (!ticket.hidden) visible++;
+      }
+      noResults.hidden = visible > 0;
+    }
+    document.querySelector("#search-box").hidden = false;
+    query.addEventListener("input", applyFilter);
+    window.addEventListener("pageshow", applyFilter);
+  </script>
+</body>
+</html>
