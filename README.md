@@ -9,6 +9,7 @@
 | Разобраться в лекции, слайдах или теории | [study-lecture](skills/study-lecture/SKILL.md) |
 | Сверстать в HTML ответы по лекциям и экзаменационным билетам | [exam-answers-html](skills/exam-answers-html/SKILL.md) |
 | Собрать HTML-тест с исходными формулировками и порядком вопросов | [source-exact-quiz](skills/source-exact-quiz/SKILL.md) |
+| Составить лист с заданиями, контрольную или тренировочные варианты; решить новые задачи по готовым решениям | [academic-worksheets](skills/academic-worksheets/SKILL.md) |
 | Решить или проверить конкретную задачу и вариант | [solve-exercise](skills/solve-exercise/SKILL.md) |
 | Реализовать и проверить лабораторную | [build-lab](skills/build-lab/SKILL.md) |
 | Снять окно терминала целиком с командой и результатом | [iterm2-screenshot](skills/iterm2-screenshot/SKILL.md) |
