@@ -1,0 +1,6 @@
+interface:
+  display_name: "Академические листки"
+  short_description: "Учебные листы и решения задач по образцам"
+  default_prompt: "Используй $academic-worksheets, чтобы составить учебный лист или решить задачи по моим образцам и лекциям."
+  icon_small: "assets/icon.svg"
+  icon_large: "assets/icon.svg"
